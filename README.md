@@ -40,7 +40,10 @@ Status every 2 s in `C:\ProgramData\DiscordAGC\agc.log`, last gain in `C:\Progra
 ```
 x86_64-w64-mingw32-g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -shared -static -static-libgcc -static-libstdc++ \
   src/DiscordAGC.cpp -o bin/DiscordAGC.dll -luser32 -lgdi32 -ladvapi32
+x86_64-w64-mingw32-strip bin/DiscordAGC.dll
 ```
+
+`sh tests/run.sh` runs the gain code natively on Linux, with sanitizers, on synthetic signals.
 
 Pairs well with [MicMix](https://github.com/ezbg/MicMix) (music into your mic).
 
